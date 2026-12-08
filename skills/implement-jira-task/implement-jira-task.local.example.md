@@ -1,6 +1,6 @@
-# Lokale instellingen voor full-stop
+# Lokale instellingen voor implement-jira-task
 
-Kopieer dit bestand naar `~/.claude/full-stop.local.md` en vul het in.
+Kopieer dit bestand naar `~/.claude/implement-jira-task.local.md` en vul het in.
 Dit bestand hoort niet in een openbare repo.
 
 ## Omgeving

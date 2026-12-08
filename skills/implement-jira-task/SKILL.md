@@ -1,9 +1,9 @@
 ---
-name: full-stop
-description: Take a task end-to-end to an Azure DevOps pull request that is ready to merge, without ever merging it. Use only when the user explicitly asks for "full stop" as an instruction (e.g. "full stop", "doe dit full stop", "/full-stop"); not when "full stop" is just emphasis in a sentence.
+name: implement-jira-task
+description: Take a Jira task end-to-end to an Azure DevOps pull request that is ready to merge, without ever merging it. Use only when the user explicitly invokes it (e.g. "/implement-jira-task", "implement jira task ABC-12345").
 ---
 
-# Full stop
+# Implement Jira task
 
 Auteur: Thierry Brachthuizer
 
@@ -22,8 +22,8 @@ gelden. Deze skill vervangt ze niet, en waar ze strenger zijn, gaan zij voor.
 ## Lokale instellingen
 
 Wat per organisatie of omgeving verschilt, staat niet in deze skill maar in
-`~/.claude/full-stop.local.md`. Lees dat bestand vóór stap 1. Een voorbeeld
-staat naast deze skill in `full-stop.local.example.md`.
+`~/.claude/implement-jira-task.local.md`. Lees dat bestand vóór stap 1. Een voorbeeld
+staat naast deze skill in `implement-jira-task.local.example.md`.
 
 De instellingen bepalen onder meer:
 
@@ -38,7 +38,7 @@ stap 1 (zie [Vragen](#vragen-aan-de-gebruiker)). Raad geen URL's.
 
 ## Wat je mag
 
-Een expliciete "full stop"-opdracht geeft toestemming voor:
+Een expliciete opdracht voor deze skill geeft toestemming voor:
 
 - Een branch maken voor deze taak, en daarop committen en pushen.
 - Een pull request maken en de titel en beschrijving bijwerken.
