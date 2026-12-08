@@ -21,3 +21,4 @@ Dit bestand hoort niet in een openbare repo.
 - MCP-tools: `<bijvoorbeeld mcp__<server>__jira_get_issue, jira_create_issue, ...>`
 - Beperkingen: `<bijvoorbeeld: alleen issues met label X zijn bereikbaar>`
 - Subtaak maken: `<bijvoorbeeld: geen issueType meegeven, het subtaaktype wordt vanzelf gekozen>`
+- Linktype tussen werktaak en code-reviewtaak: `<bijvoorbeeld relates to>`

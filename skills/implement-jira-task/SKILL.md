@@ -35,8 +35,9 @@ Een expliciete opdracht voor deze skill geeft toestemming voor:
 - Een pull request maken en de titel en beschrijving bijwerken.
 - `origin/main` (of `origin/master`) in de taakbranch mergen.
 - Reageren op reviewcommentaar in de PR en fixes pushen.
-- In Jira een code-reviewsubtaak maken (stap 9) en een comment op de story
-  plaatsen (stap 10). Andere Jira-issues alleen na overleg (zie Vragen).
+- In Jira een code-reviewsubtaak maken en die aan de uitgevoerde taak koppelen
+  (stap 9), en een comment op de story plaatsen (stap 10). Andere Jira-issues
+  alleen na overleg (zie Vragen).
 - Bouwen, testen, de app starten op een poort uit de lokale instellingen en een
   headless browser gebruiken voor bewijs.
 
@@ -167,6 +168,12 @@ Verplicht bij **Klaar om te mergen** en **Wacht op goedkeuring**. Bij
   `summary` `Code review: <PR-titel>`, `description` met de PR-link, de branch,
   de key van de uitgevoerde taak, in twee of drie zinnen wat er veranderde,
   waar de reviewer op moet letten en de status.
+- Koppel daarna elke code-reviewtaak (nieuw of bestaand) aan de uitgevoerde
+  taak, met het linktype uit de lokale instellingen. Een Jira-link staat op
+  beide issues, dus één link per code-reviewtaak is genoeg: de werktaak linkt
+  dan naar de reviewtaak en de reviewtaak naar de werktaak. Haal eerst de
+  uitgevoerde taak op en sla een koppeling over die er al staat. Is de
+  uitgevoerde taak de story zelf, koppel dan toch; een subtaak is geen link.
 
 ### 10. Keuzes vastleggen in Jira
 
@@ -185,7 +192,8 @@ het gelukt is.
 
 Sluit af met één bericht met:
 
-- bovenaan de link naar de code-reviewtaak, of waarom die er niet is;
+- bovenaan de link naar de code-reviewtaak en of de koppeling met de
+  uitgevoerde taak gelukt is, of waarom die er niet is;
 - de link naar de story met de keuzes-comment, of waarom die er niet is;
 - de link naar de PR en de laatste commit;
 - de status, en bij **Geblokkeerd**: wat blokkeert, wat je probeerde en wat
