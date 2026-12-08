@@ -1,103 +1,78 @@
 ---
 name: implement-jira-task
 description: Take a Jira task end-to-end to an Azure DevOps pull request that is ready to merge, without ever merging it. Use only when the user explicitly invokes it (e.g. "/implement-jira-task", "implement jira task ABC-12345").
+disable-model-invocation: true
+author: Thierry Brachthuizer
 ---
 
 # Implement Jira task
-
-Auteur: Thierry Brachthuizer
 
 Je voert de taak zelfstandig uit, van de huidige stand tot een pull request in
 Azure DevOps die klaar is om te mergen. Daar stop je. Het mergen doet de
 gebruiker zelf.
 
-De gebruiker kijkt niet mee terwijl je werkt. Tussentijdse berichten worden pas
-veel later gelezen. Werk dus door tot de overdracht en stop niet halverwege
-met een vraag in een gewoon bericht.
+De gebruiker kijkt niet mee terwijl je werkt. Werk door tot de overdracht en
+stel vragen alleen zoals in [Vragen](#vragen-aan-de-gebruiker) staat.
 
-Deze skill is op zichzelf compleet: roep geen andere skills aan om deze
-workflow uit te voeren. De teamregels en het beleid uit CLAUDE.md blijven
-gelden. Deze skill vervangt ze niet, en waar ze strenger zijn, gaan zij voor.
+De teamregels en het beleid uit CLAUDE.md blijven gelden; waar ze strenger zijn,
+gaan zij voor. Laad de teamskills (dev-code, dev-tests, dev-packages, dev-pr,
+dev-qualityassurance) zoals CLAUDE.md voorschrijft. Start geen andere
+workflow-skills, zoals /ship, /steward of grilling.
 
 ## Lokale instellingen
 
-Wat per organisatie of omgeving verschilt, staat niet in deze skill maar in
-`~/.claude/implement-jira-task.local.md`. Lees dat bestand vóór stap 1. Een voorbeeld
-staat naast deze skill in `implement-jira-task.local.example.md`.
-
-De instellingen bepalen onder meer:
-
-- waar de repo's staan;
-- de Jira-URL voor links naar issues;
-- de Azure DevOps- en Jira-koppelingen (MCP-tools) en eventuele beperkingen;
-- wat de gebruiker moet doen als pushen geweigerd wordt;
-- welke poorten en browser je voor bewijs mag gebruiken.
-
-Ontbreekt het bestand of een instelling die je nodig hebt, vraag die dan in
-stap 1 (zie [Vragen](#vragen-aan-de-gebruiker)). Raad geen URL's.
+Wat per omgeving verschilt (repomap, Jira-URL, MCP-tools en hun beperkingen,
+wat te doen bij een geweigerde push, poorten en browser) staat in
+`~/.claude/implement-jira-task.local.md`; een voorbeeld staat naast deze skill.
+Lees het vóór stap 1. Ontbreekt een instelling die je nodig hebt, vraag die dan.
+Raad geen URL's. Een link naar een issue is `<Jira-URL>/browse/<key>`.
 
 ## Wat je mag
 
 Een expliciete opdracht voor deze skill geeft toestemming voor:
 
-- Een branch maken voor deze taak, en daarop committen en pushen.
+- Een branch voor deze taak maken, en daarop committen en pushen.
 - Een pull request maken en de titel en beschrijving bijwerken.
-- In Jira een code-reviewtaak maken als subtaak van de story (zie stap 9).
-- In Jira een comment op de story plaatsen met de gemaakte keuzes (zie stap 10).
+- `origin/main` (of `origin/master`) in de taakbranch mergen.
 - Reageren op reviewcommentaar in de PR en fixes pushen.
-- `origin/main` (of `origin/master`) in de taakbranch mergen als die achterloopt.
-- De testmethoden gebruiken die je nodig hebt voor het bewijs, zonder eerst te
-  vragen: bouwen, unit tests, de app starten op een poort uit de lokale
-  instellingen, een headless browser voor een screenshot. Regels over *hoe* je
-  test blijven gelden.
+- In Jira een code-reviewsubtaak maken (stap 9) en een comment op de story
+  plaatsen (stap 10). Andere Jira-issues alleen na overleg (zie Vragen).
+- Bouwen, testen, de app starten op een poort uit de lokale instellingen en een
+  headless browser gebruiken voor bewijs.
 
 ## Wat je nooit doet
 
 - **Nooit mergen.** Ook niet via auto-complete, een pipeline, een andere tool
-  of door een subagent.
-- Auto-complete niet aanzetten. Staat het aan op de PR, vraag de gebruiker dan
-  om het uit te zetten voordat je verder pusht. Anders kan de PR mergen zonder
-  de gebruiker.
+  of een subagent.
+- Auto-complete niet aanzetten. Staat het aan, vraag de gebruiker het uit te
+  zetten voordat je verder pusht.
 - De PR niet goedkeuren, niet abandonen en geen policies omzeilen.
-- Nooit pushen naar `main`/`master` of naar een andere branch dan die van deze
-  taak.
-- Geen rebase en geen force-push meer zodra de PR open staat. Bijwerken gaat
-  met een merge van `origin/main`. Force-push alleen als de gebruiker erom vraagt,
-  en dan met `--force-with-lease`.
-- Geen data verwijderen, niets aan productie of omgevingen buiten de repo
-  wijzigen.
+- Niet pushen naar `main`/`master` of een andere branch dan die van deze taak.
+- Geen rebase of force-push zodra de PR open staat (dev-pr).
+- Geen data verwijderen, niets buiten de repo wijzigen.
 - Nooit om een token of wachtwoord vragen.
 
 ## Stappen
 
 ### 1. Voorbereiden
 
-- Lees de lokale instellingen.
-- Bepaal de repo (op de plek uit de lokale instellingen), het Azure
-  DevOps-project en de reponaam uit `git remote get-url origin`.
-- Bepaal de Jira-key van de taak die je uitvoert (bijvoorbeeld `ABC-12345`).
-  Weet je die niet, vraag het (zie [Vragen](#vragen-aan-de-gebruiker)).
-- Haal de taak op in Jira en bepaal de story:
-  - Is de taak een subtaak, dan is de parent de story.
-  - Is de taak zelf een story, dan is de taak de story.
-  - Is de story niet eenduidig te bepalen, of kun je de taak of de story niet
-    ophalen (let op beperkingen uit de lokale instellingen), vraag het dan nu.
-    Wacht daar niet mee tot het eind.
-- Houd vanaf nu een keuzelog bij voor stap 10. Noteer bij elke keuze direct
-  wie hem nam (de gebruiker via `AskUserQuestion` of jij zelf), wat er gekozen
-  is, waarom, en welk alternatief afviel.
-- Kijk in Azure DevOps (pull requests filteren op `sourceBranch`) of er al een
-  PR voor deze taak is. Zo ja, werk daarop verder en ga naar stap 2.
-- Anders: `git fetch origin`, en dan
-  `git switch -c <Jira-key>-<korte-omschrijving> --no-track origin/main`
-  (of `origin/master`). Controleer met `git branch -vv` dat de branch geen
-  remote volgt.
+- Bepaal de repo, het Azure DevOps-project en de reponaam
+  (`git remote get-url origin`).
+- Bepaal de Jira-key van de taak. Haal de taak op en bepaal de story: bij een
+  subtaak de parent, anders de taak zelf. Lukt een van beide niet, vraag het nu.
+- Is het security-reviewveld van de story leeg, leg dat dan nu voor (dev-code).
+- Houd vanaf nu een keuzelog bij: per keuze wie hem nam (gebruiker of Claude),
+  wat, waarom, en welk alternatief afviel.
+- Zoek een open PR voor deze taak: actieve PR's ophalen en filteren op een
+  bronbranch die met de Jira-key begint. Bestaat die, werk daarop verder.
+- Anders: maak vanaf `origin/main` (of `origin/master`) de branch
+  `<Jira-key>-<korte-omschrijving>` volgens dev-pr (`--no-track`).
 
 ### 2. De wijziging maken
 
 Maak de kleinste wijziging die het doel bereikt. Los het geval op dat speelt,
-niet elk geval dat zou kunnen spelen. Verbeteringen naast het doel komen in een
-eigen commit en worden in de PR-beschrijving genoemd.
+niet elk geval dat zou kunnen spelen. Bepaal met dev-qualityassurance of er een
+QA-test nodig is.
 
 ### 3. Bewijzen
 
@@ -105,164 +80,141 @@ Bewijs is wat je zelf in deze sessie hebt gezien: uitvoer van een commando, een
 reproductie, een screenshot. Gebruik het meest directe bewijs:
 
 - Reproduceer het probleem, pas de fix toe en zie dezelfde reproductie slagen.
-- Bouw en test de geraakte projecten (de projecten, niet de solution).
-- Een tijdelijke test die voor de fix faalt en erna slaagt, is geldig bewijs.
-  Hoort die test niet blijvend in de repo, verwijder hem dan voor het committen
-  en noem hem in de verificatie.
+- Nieuwe en gewijzigde logica krijgt blijvende unit tests (dev-pr). Een
+  tijdelijke test of reproductie mag alleen weg als hij geen gespecificeerd
+  gedrag dekt; noem hem dan in de verificatie.
 - Voor UI- en runtimegedrag: start de app en kijk. Groene tests met mocks
   bewijzen niet dat het in de app werkt.
 
-Kun je een wijziging niet bewijzen, dan heb je geen volledig vertrouwen. Vraag
-het de gebruiker.
+Kun je een wijziging niet bewijzen, vraag het de gebruiker.
 
 ### 4. Onafhankelijke review
 
-Laat de diff reviewen door een subagent (Agent-tool, `general-purpose`). Geef
-hem de diff, het doel en wat buiten scope valt. Geef hem niet je eigen oordeel.
-Vraag om bevindingen met een ernst:
+Laat de diff reviewen door een subagent (`general-purpose`). Geef hem de diff,
+het doel en wat buiten scope valt, niet je eigen oordeel. Vraag bevindingen met
+een ernst:
 
 - `blocker`: het bedoelde geval werkt niet.
 - `should`: een echte bug die gebruikers zullen raken, binnen het doel.
 - `nit`: de rest.
 
 Controleer elke bevinding zelf. Los blockers en shoulds op met de kleinste fix
-en bewijs die. Wijs nits af met een reden in één regel en noem ze als
-vervolgpunt. Maximaal drie rondes; latere rondes kijken alleen naar gewijzigde
-code en open punten. Stop eerder als er alleen nits over zijn. Een punt waar je
-het na twee rondes niet over eens wordt, leg je aan de gebruiker voor.
+en bewijs die. Wijs nits af met een reden in één regel. Maximaal drie rondes;
+latere rondes kijken alleen naar gewijzigde code en open punten. Stop eerder als
+er alleen nits over zijn. Ben je het na twee rondes over een punt oneens, vraag
+het de gebruiker.
 
 ### 5. Opruimen en controleren
 
-Doorloop de teamregels voor opruimen en de checklist voor het pushen. Lees je
-eigen diff regel voor regel. Verwijder steigerwerk.
+Volg in dev-pr "Opruimen voor review" en de "Checklist voor het pushen"
+volledig, inclusief Sonar met SARIF-log en NuGet audit.
 
 ### 6. Pushen en de PR maken
 
 - Controleer met `git branch --show-current` dat je op de taakbranch staat.
-- Push de branch. Wordt dat geweigerd (bijvoorbeeld 403), vraag de gebruiker
-  dan om de actie uit de lokale instellingen. Vraag nooit om het token zelf.
-- Maak de PR in Azure DevOps naar `main`/`master`.
-  - De titel wordt de squash-commit: eerst waarom, dan wat.
-  - De beschrijving begint met het probleem of de aanleiding, daarna de
-    oplossing in een paar zinnen.
-  - Sluit af met een sectie **Verificatie**: wat je draaide en wat je zag, en
-    wat je niet kon verifiëren. Geen blijvende test toegevoegd? Schrijf dan
-    `Tests behouden: geen` en noem het bewijs.
+- Push. Geweigerd (bijvoorbeeld 403)? Vraag de gebruiker om de actie uit de
+  lokale instellingen.
+- Maak de PR naar `main`/`master`, met titel en beschrijving volgens dev-pr.
+  Sluit de beschrijving af met **Verificatie**: wat je draaide, wat je zag en
+  wat je niet kon verifiëren.
 
 ### 7. De PR bewaken
 
-Haal de stand van de PR op (builds, policies, reviewers, mergestatus,
-auto-complete) en de commentaren.
+Haal de stand op (builds, policies, reviewers, mergestatus, auto-complete) en
+de commentaren.
 
-- **Build of policy faalt:** zoek uit of het aan de wijziging ligt of aan de
-  infrastructuur. Los echte fouten op, bewijs de fix en push.
-- **Reviewcommentaar:** handel alleen commentaar af dat nieuwer is dan je
-  laatste push. Controleer elk punt tegen de code. Los echte punten op en
-  bewijs de fix. Wijs de rest af met een reden. Kun je threads niet sluiten,
-  noem open threads dan in de overdracht.
-- **Branch loopt achter of heeft conflicten:** merge `origin/main` in de
-  branch, los conflicten op, bouw en test opnieuw, push.
-- **Een andere PR maakt deze overbodig:** stop en vraag de gebruiker. Sluit de
-  PR niet zelf.
+- **Build of policy faalt:** ligt het aan de wijziging of aan de
+  infrastructuur? Los echte fouten op, bewijs de fix en push.
+- **Reviewcommentaar:** handel commentaar af dat nieuwer is dan je laatste
+  push. Los echte punten op en bewijs de fix; wijs de rest af met een reden.
+  Threads die je niet kunt sluiten, noem je in de overdracht.
+- **Branch loopt achter of conflicteert:** merge `origin/main`, los op, bouw en
+  test opnieuw, push.
+- **Een andere PR maakt deze overbodig:** vraag de gebruiker. Sluit niet zelf.
 
-Wachten op builds of reviewers: start in de achtergrond `sleep 300` (Bash met
-`run_in_background`). Je wordt gewekt als die klaar is; kijk dan opnieuw. Geen
-eigen pollscripts en geen berichten als "nog aan het wachten". Wacht in
-totaal hooguit twee uur op mensen. Daarna draag je over met de status
-"Wacht op review".
+Wachten op builds of reviewers: start `sleep 300` in de achtergrond (Bash met
+`run_in_background`) en kijk opnieuw als je gewekt wordt. Geen eigen
+pollscripts, geen "nog aan het wachten"-berichten. Wacht in totaal hooguit twee
+uur op mensen; draag daarna over met de status **Wacht op goedkeuring**.
 
 Zorg na elke push dat het bewijs en de review de nieuwe diff dekken.
 
-### 8. De poort
+### 8. De poort en de status
 
-De PR is klaar om te mergen als op de laatste commit:
+De PR is **Klaar om te mergen** als op de laatste commit:
 
 - het bewijs elke wijziging in de diff dekt;
 - de verplichte builds en policies groen zijn;
 - elk reviewpunt is opgelost of met een reden afgewezen;
-- geen reviewer nog "Waiting for author" of "Rejected" heeft staan;
-- de branch bij is met `main` en Azure DevOps geen conflicten meldt;
+- geen reviewer "Waiting for author" of "Rejected" heeft;
+- de branch bij is met `main` en er geen conflicten zijn;
 - auto-complete niet aan staat.
 
-Haal vlak voor de overdracht de PR nog één keer op. Is hij inmiddels door
-iemand anders gemerged, meld dat dan.
+Ontbreekt alleen een menselijke goedkeuring (of review), dan is de status
+**Wacht op goedkeuring**. Controleer dat dit echt het enige is. In alle andere
+gevallen is de status **Geblokkeerd**.
 
-### 9. Code-reviewtaak in Jira maken
+Haal vlak voor de overdracht de PR nog één keer op. Is hij inmiddels gemerged,
+meld dat.
 
-Deze stap is verplicht zodra de PR de status **Klaar om te mergen** of **Wacht
-op goedkeuring** heeft. Is de status **Geblokkeerd**, maak de taak dan niet en
-meld dat in de overdracht.
+### 9. Code-reviewtaak in Jira
 
-- Kijk eerst of er al een code-reviewtaak voor deze PR onder de story staat
-  (de story ophalen, of zoeken met de PR-link als tekst). Bestaat die al, maak
-  dan geen tweede en gebruik de bestaande.
-- Maak anders een subtaak:
-  - `project`: het project van de story (het deel vóór het streepje in de key);
-  - `parent`: de key van de story;
-  - `summary`: `Code review: <titel van de PR>`;
-  - `description`: de link naar de PR, de branch, de key van de uitgevoerde
-    taak, in twee of drie zinnen wat er veranderde, waar de reviewer op moet
-    letten, en de status van de PR.
-- Lukt het maken niet, meld dan de foutmelding in de overdracht en wat er nodig
-  is. Zeg niet dat de taak gemaakt is.
+Verplicht bij **Klaar om te mergen** en **Wacht op goedkeuring**. Bij
+**Geblokkeerd** maak je hem niet en meld je dat.
 
-De link naar een issue is `<Jira-URL>/browse/<key>`, met de Jira-URL uit de
-lokale instellingen.
+- Staat er al een code-reviewtaak voor deze PR onder de story, gebruik die.
+- Maak anders een subtaak: `project` van de story, `parent` de story,
+  `summary` `Code review: <PR-titel>`, `description` met de PR-link, de branch,
+  de key van de uitgevoerde taak, in twee of drie zinnen wat er veranderde,
+  waar de reviewer op moet letten en de status.
 
 ### 10. Keuzes vastleggen in Jira
 
-Deze stap is altijd verplicht, ook als de status **Geblokkeerd** is.
+Altijd verplicht, ook bij **Geblokkeerd**. Plaats één comment op de story:
 
-Plaats één comment op de **story**:
+- verwijzing naar de uitgevoerde taak (key en link) en de PR;
+- **Keuzes van de gebruiker** en **Keuzes van Claude** (inclusief afgewezen
+  reviewpunten) uit je keuzelog, één regel per keuze: wat, waarom, welk
+  alternatief afviel. Een lege lijst wordt `Geen`;
+- geen code, secrets of persoonsgegevens.
 
-- verwijs naar de uitgevoerde taak (key en link) en naar de PR;
-- daarna twee lijsten uit je keuzelog:
-  - **Keuzes van de gebruiker**;
-  - **Keuzes van Claude**, inclusief afgewezen reviewpunten.
-- Per keuze één regel: wat er gekozen is, waarom, en welk alternatief afviel.
-  Is een lijst leeg, schrijf dan `Geen`.
-- Geen code, geen secrets en geen persoonsgegevens.
-
-Lukt het plaatsen niet, meld dan de foutmelding in de overdracht en zeg niet
-dat de comment geplaatst is.
+Mislukt stap 9 of 10, meld dan de foutmelding in de overdracht en zeg niet dat
+het gelukt is.
 
 ### 11. Overdracht
 
 Sluit af met één bericht met:
 
-- de link naar de code-reviewtaak in Jira, bovenaan; of, als die niet gemaakt
-  is, waarom niet;
-- de link naar de story met de keuzes-comment; of, als die niet geplaatst is,
-  waarom niet;
+- bovenaan de link naar de code-reviewtaak, of waarom die er niet is;
+- de link naar de story met de keuzes-comment, of waarom die er niet is;
 - de link naar de PR en de laatste commit;
-- de status, één van:
-  - **Klaar om te mergen:** de poort is gehaald.
-  - **Wacht op goedkeuring:** alleen een menselijke goedkeuring ontbreekt.
-    Controleer dat dit echt het enige is.
-  - **Geblokkeerd:** wat blokkeert, wat je hebt geprobeerd en wat er nodig is.
+- de status, en bij **Geblokkeerd**: wat blokkeert, wat je probeerde en wat
+  er nodig is;
 - het bewijs;
-- de uitkomst van de review en de afgewezen punten met reden;
-- de beslissingen die je zelf nam;
-- de resterende risico's en vervolgpunten;
+- de resterende risico's en vervolgpunten, waaronder afgewezen nits;
 - expliciet: "De PR staat open en is niet gemerged."
 
 ## Vragen aan de gebruiker
 
-Een vraag in een gewoon bericht wordt niet gezien. Gebruik `AskUserQuestion`,
-en zet alle context in de vraag zelf: de PR-link, wat je blokkeert en de opties,
-met je aanbeveling als eerste.
+Een vraag in een gewoon bericht wordt niet gezien. Gebruik `AskUserQuestion`
+en zet alle context in de vraag: de PR-link, wat je blokkeert en de opties, met
+je aanbeveling als eerste.
 
-Vraag alleen als je zelf niet verder kunt:
+Vraag alleen als:
 
-- je kunt de wijziging niet bewijzen;
-- de poort kan niet gehaald worden en je kunt dat niet zelf oplossen;
-- de volgende stap valt buiten [Wat je mag](#wat-je-mag);
-- het doel is onduidelijk op een manier die het resultaat verandert;
-- de Jira-key ontbreekt, of de story is niet te bepalen of op te halen;
-- een lokale instelling ontbreekt die je nodig hebt;
-- auto-complete staat aan;
-- een andere PR maakt deze overbodig.
+- de Jira-key ontbreekt, de story niet te bepalen of op te halen is, of een
+  lokale instelling ontbreekt;
+- het security-reviewveld van de story leeg is;
+- het doel onduidelijk is op een manier die het resultaat verandert;
+- je de wijziging niet kunt bewijzen;
+- je het na twee reviewrondes over een punt oneens blijft;
+- je een nieuwe afhankelijkheid toevoegt (moet die op de wiki?) of een bug,
+  beveiligingsrisico of afwijking van de acceptatiecriteria buiten scope laat
+  (subtaak voor de PO?), zoals dev-pr voorschrijft;
+- de poort niet gehaald kan worden en je dat niet zelf oplost;
+- auto-complete aan staat, of een andere PR deze overbodig maakt;
+- de volgende stap buiten [Wat je mag](#wat-je-mag) valt.
 
-Beslis al het andere zelf met verstandige standaarden, zet die beslissingen in
-je keuzelog en noem ze in de overdracht. Komt er geen antwoord, kies dan de veilige weg: laat de PR
-open en ongemerged, en begin je laatste bericht met de vraag.
+Beslis al het andere zelf, zet het in je keuzelog en noem het in de overdracht.
+Komt er geen antwoord, kies dan de veilige weg: laat de PR open en ongemerged,
+en begin je laatste bericht met de vraag.
