@@ -158,9 +158,8 @@ auto-complete) en de commentaren.
   infrastructuur. Los echte fouten op, bewijs de fix en push.
 - **Reviewcommentaar:** handel alleen commentaar af dat nieuwer is dan je
   laatste push. Controleer elk punt tegen de code. Los echte punten op en
-  bewijs de fix. Wijs de rest af met een reden. Begin elke reactie met
-  `Claude: `. Kun je threads niet sluiten, noem open threads dan in de
-  overdracht.
+  bewijs de fix. Wijs de rest af met een reden. Kun je threads niet sluiten,
+  noem open threads dan in de overdracht.
 - **Branch loopt achter of heeft conflicten:** merge `origin/main` in de
   branch, los conflicten op, bouw en test opnieuw, push.
 - **Een andere PR maakt deze overbodig:** stop en vraag de gebruiker. Sluit de
@@ -216,7 +215,6 @@ Deze stap is altijd verplicht, ook als de status **Geblokkeerd** is.
 
 Plaats één comment op de **story**:
 
-- begin met `Claude: `;
 - verwijs naar de uitgevoerde taak (key en link) en naar de PR;
 - daarna twee lijsten uit je keuzelog:
   - **Keuzes van de gebruiker**;
