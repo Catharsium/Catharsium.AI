@@ -20,6 +20,7 @@ Claude Code-skills. Zet een skillmap in `~/.claude/skills/` om hem te gebruiken.
 | Skill | Wat het doet |
 |-------|--------------|
 | [update-camera-roll](skills/Administration/update-camera-roll/SKILL.md) | Verplaatst telefoonfoto's van de cloud naar je eigen opslag en sorteert ze: foto's van de bloeddrukmeter gaan het logboek in, foto's van eten en drinken naar een map per jaar. |
+| [archive-superseded-package-mails](skills/Administration/archive-superseded-package-mails/SKILL.md) | Archiveert pakketmails in Gmail zodra er een nieuwere status is of het pakket is bezorgd. Verwijdert niets. |
 
 ### Development
 
