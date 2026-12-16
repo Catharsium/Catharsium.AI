@@ -31,7 +31,7 @@ The script needs a local copy of `Cooking` (recipe PDFs plus `_Groceries`).
 - If the session can read the folder directly, use `--cooking <that folder>`.
 - In a cloud session: request access to `Cooking` if it is not connected, list it recursively, stage the PDFs and the `_Groceries` JSON files, and copy them with the same folder layout to `/mnt/user-data/outputs/Cooking`. Work there. At the end write back only the JSON files that changed, with the `mtimeMs` from staging as `expectedMtimeMs`. If a write is refused because the file changed, stage again and redo the step.
 
-Skip `_Pictures` and PDFs whose hash is already in `recipes.json`.
+Skip `_Pictures`, but stage every recipe PDF: `recipes` only reads new ones again, and drops recipes whose PDF is not in the folder.
 
 ## Workflow
 
@@ -114,4 +114,4 @@ Keep it short: what was added, swapped or removed and why, what was left out bec
 
 ## Recipe PDFs
 
-New recipes must keep this layout, or they cannot be read: a heading `Boodschappen` with the columns Product (linked to the ah.nl product), Verpakking, Nodig, Prijs, Over; a heading `Kruiden` with Kruid, Hoeveelheid, Gewicht, Stap; `Voor N porties` at the top; and `Uit de voorraad: ...`. Check a new PDF with `recipes`.
+New recipes must keep this layout, or they cannot be read: a heading `Boodschappen` with the columns Product (linked to the ah.nl product), Verpakking, Nodig, Prijs, Over; a heading `Kruiden` with Kruid, Hoeveelheid, Gewicht, Stap; `Voor N porties` at the top; and `Uit de voorraad: ...`. The `food` skill has a script that makes them this way, `scripts/recipe_pdf.py`; use it if that skill is available. Check a new PDF with `recipes`.

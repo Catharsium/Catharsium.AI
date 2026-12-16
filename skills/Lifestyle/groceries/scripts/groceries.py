@@ -114,7 +114,7 @@ def parse_pdf(path):
                     m = re.match(r'^(.*?) ((?:\d|½|¼|¾).*?(?:lepels?|snuf\w*)) ([\d,]+) g \d+$', txt.replace(' ', ' '))
                     if m: spices.append({'name': m.group(1), 'grams': float(m.group(3).replace(',', '.'))})
     text = '\n'.join(full).replace(' ', ' ')
-    m = re.search(r'Voor (\d+) porties', text); portions = int(m.group(1)) if m else None
+    m = re.search(r'Voor (\d+) porties?\b', text); portions = int(m.group(1)) if m else None
     m = re.search(r'Uit de voorraad: (.*?)\.(?:\s|$)', text, re.S)
     if m: stock = [x.strip() for x in re.split(r',| en ', re.sub(r'\s+', ' ', m.group(1))) if x.strip()]
     out = []
