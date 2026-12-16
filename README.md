@@ -6,10 +6,17 @@ Mijn eigen hulpmiddelen voor werken met AI, vooral met Claude Code.
 
 Claude Code-skills. Zet een skillmap in `~/.claude/skills/` om hem te gebruiken.
 
+### Lifestyle
+
 | Skill | Wat het doet |
 |-------|--------------|
-| [groceries](skills/Groceries/groceries/SKILL.md) | Zet gerechten uit je eigen recept-PDF's en losse producten in je mandje op ah.nl. Telt ingrediënten over alle gerechten op, kiest de verpakking die het beste past en onthoudt je antwoorden. Bestelt en betaalt niet. |
-| [groceries-analysis](skills/Groceries/groceries-analysis/SKILL.md) | Leest je eerdere bestellingen op ah.nl en berekent wat je vaak koopt, in welke maat en hoe snel het opgaat. `groceries` gebruikt die cijfers. |
+| [groceries](skills/Lifestyle/groceries/SKILL.md) | Zet gerechten uit je eigen recept-PDF's en losse producten in je mandje op ah.nl. Telt ingrediënten over alle gerechten op, kiest de verpakking die het beste past en onthoudt je antwoorden. Bestelt en betaalt niet. |
+| [groceries-analysis](skills/Lifestyle/groceries-analysis/SKILL.md) | Leest je eerdere bestellingen op ah.nl en berekent wat je vaak koopt, in welke maat en hoe snel het opgaat. `groceries` gebruikt die cijfers. |
+
+### Zonder categorie
+
+| Skill | Wat het doet |
+|-------|--------------|
 | [implement-jira-task](skills/implement-jira-task/SKILL.md) | Voert een taak zelfstandig uit tot een pull request in Azure DevOps die klaar is om te mergen, zonder te mergen. Legt een code-reviewtaak en de gemaakte keuzes vast in Jira. |
 | [story-status](skills/story-status/SKILL.md) | Zoekt je open pull requests voor een Jira-story, bepaalt per PR welke reviewcomments je nog moet oppakken en wie een seintje moet krijgen, en loopt ze één voor één met je door. Duidelijke comments handelt hij zelf af; voor keuzes krijg je de context en een advies. |
 | [todo](skills/todo/SKILL.md) | Eén overzicht van je open werk in Azure DevOps en Jira: je eigen PR's en waar ze op wachten, of er een code-reviewtaak voor bestaat, de reviews die jij nog moet doen, en je Jira-taken met wat er niet klopt tussen taakstatus en PR. Daarna kun je een stap laten uitvoeren. |
