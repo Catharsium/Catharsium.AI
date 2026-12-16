@@ -1,0 +1,15 @@
+{
+  "name": "catharsium",
+  "owner": {
+    "name": "Thierry Brachthuizer",
+    "url": "https://github.com/Catharsium"
+  },
+  "description": "Eigen skills van Thierry Brachthuizer voor eten en boodschappen, administratie en ontwikkelwerk.",
+  "plugins": [
+    {
+      "name": "catharsium",
+      "source": "./",
+      "description": "Eigen skills van Thierry Brachthuizer voor eten en boodschappen, administratie en ontwikkelwerk."
+    }
+  ]
+}

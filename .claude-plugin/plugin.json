@@ -1,0 +1,23 @@
+{
+  "name": "catharsium",
+  "description": "Eigen skills van Thierry Brachthuizer voor eten en boodschappen, administratie en ontwikkelwerk.",
+  "author": {
+    "name": "Thierry Brachthuizer",
+    "url": "https://github.com/Catharsium"
+  },
+  "repository": "https://github.com/Catharsium/Catharsium.AI",
+  "license": "MIT",
+  "skills": [
+    "./skills/Lifestyle/bloeddruk-bijwerken",
+    "./skills/Lifestyle/food",
+    "./skills/Lifestyle/groceries-analysis",
+    "./skills/Lifestyle/groceries",
+    "./skills/Administration/archive-superseded-package-mails",
+    "./skills/Administration/update-camera-roll",
+    "./skills/Development/implement-jira-task",
+    "./skills/Development/story-status",
+    "./skills/Development/todo",
+    "./skills/unslop",
+    "./skills/update-3d-printing-queue"
+  ]
+}

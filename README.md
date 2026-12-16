@@ -4,7 +4,13 @@ Mijn eigen hulpmiddelen voor werken met AI, vooral met Claude Code.
 
 ## skills
 
-Claude Code-skills. Zet een skillmap in `~/.claude/skills/` om hem te gebruiken.
+Skills voor Claude, per categorie in een submap. De repo is ook een plugin, zodat de skills alleen hier hoeven te staan:
+
+- **Claude-app:** voeg `Catharsium/Catharsium.AI` toe als marketplace en installeer de plugin `catharsium`.
+- **Claude Code:** `/plugin marketplace add Catharsium/Catharsium.AI` en daarna `/plugin install catharsium@catharsium`.
+
+De skills heten dan `catharsium:<skill>`. Losse skills gebruiken kan ook: zet de skillmap in `~/.claude/skills/`.
+Een nieuwe of verplaatste skill moet ook in `.claude-plugin/plugin.json` staan.
 
 ### Lifestyle
 
@@ -37,7 +43,7 @@ Claude Code-skills. Zet een skillmap in `~/.claude/skills/` om hem te gebruiken.
 | [unslop](skills/unslop/SKILL.md) | Haalt AI-schrijfpatronen uit Engelse en Nederlandse tekst en geeft hem een menselijke toon. Overgenomen van [Lauren Tan](https://github.com/poteto/noodle) (MIT), met Nederlandse woordenlijsten erbij. |
 | [update-3d-printing-queue](skills/update-3d-printing-queue/SKILL.md) | Zoekt bij elke opdracht in je printwachtrij het gesliceerde bestand en neemt de geschatte printtijd over. |
 
-Wat per organisatie verschilt (URL's, MCP-tools, beperkingen), staat niet in een skill maar in een
+Wat per persoon of organisatie verschilt (mappen, URL's, MCP-tools, beperkingen), staat niet in een skill maar in een
 lokaal bestand `~/.claude/<skill>.local.md`. Elke skill die dat nodig heeft, heeft een
 `<skill>.local.example.md` als voorbeeld. Bestanden `*.local.md` worden door git genegeerd.
 
