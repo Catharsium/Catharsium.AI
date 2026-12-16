@@ -19,7 +19,6 @@ Een nieuwe of verplaatste skill moet ook in `.claude-plugin/plugin.json` staan.
 | [food](skills/Lifestyle/food/SKILL.md) | Houdt bij wat je eet en drinkt en rekent de voedingswaarden uit, met waarden van vooral ah.nl. Maakt van een nieuw gerecht een recept-PDF, die `groceries` ook kan lezen. |
 | [groceries](skills/Lifestyle/groceries/SKILL.md) | Zet gerechten uit je eigen recept-PDF's en losse producten in je mandje op ah.nl. Telt ingrediënten over alle gerechten op, kiest de verpakking die het beste past en onthoudt je antwoorden. Bestelt en betaalt niet. |
 | [groceries-analysis](skills/Lifestyle/groceries-analysis/SKILL.md) | Leest je eerdere bestellingen op ah.nl en berekent wat je vaak koopt, in welke maat en hoe snel het opgaat. `groceries` gebruikt die cijfers. |
-| [bloeddruk-bijwerken](skills/Lifestyle/bloeddruk-bijwerken/SKILL.md) | Zet nieuwe foto's van je bloeddrukmeter in je gezondheidsmap, leest de waarden af en werkt je logboek bij. Voorganger van `update-camera-roll`, dat dit ook doet; gebruik er één van de twee. |
 
 ### Administration
 

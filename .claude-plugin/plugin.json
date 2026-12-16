@@ -8,7 +8,6 @@
   "repository": "https://github.com/Catharsium/Catharsium.AI",
   "license": "MIT",
   "skills": [
-    "./skills/Lifestyle/bloeddruk-bijwerken",
     "./skills/Lifestyle/food",
     "./skills/Lifestyle/groceries-analysis",
     "./skills/Lifestyle/groceries",
