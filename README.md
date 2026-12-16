@@ -15,6 +15,12 @@ Claude Code-skills. Zet een skillmap in `~/.claude/skills/` om hem te gebruiken.
 | [groceries-analysis](skills/Lifestyle/groceries-analysis/SKILL.md) | Leest je eerdere bestellingen op ah.nl en berekent wat je vaak koopt, in welke maat en hoe snel het opgaat. `groceries` gebruikt die cijfers. |
 | [bloeddruk-bijwerken](skills/Lifestyle/bloeddruk-bijwerken/SKILL.md) | Zet nieuwe foto's van je bloeddrukmeter in je gezondheidsmap, leest de waarden af en werkt je logboek bij. Voorganger van `update-camera-roll`, dat dit ook doet; gebruik er één van de twee. |
 
+### Administration
+
+| Skill | Wat het doet |
+|-------|--------------|
+| [update-camera-roll](skills/Administration/update-camera-roll/SKILL.md) | Verplaatst telefoonfoto's van de cloud naar je eigen opslag en sorteert ze: foto's van de bloeddrukmeter gaan het logboek in, foto's van eten en drinken naar een map per jaar. |
+
 ### Development
 
 | Skill | Wat het doet |
