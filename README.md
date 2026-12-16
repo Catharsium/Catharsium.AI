@@ -35,6 +35,7 @@ Claude Code-skills. Zet een skillmap in `~/.claude/skills/` om hem te gebruiken.
 | Skill | Wat het doet |
 |-------|--------------|
 | [unslop](skills/unslop/SKILL.md) | Haalt AI-schrijfpatronen uit Engelse en Nederlandse tekst en geeft hem een menselijke toon. Overgenomen van [Lauren Tan](https://github.com/poteto/noodle) (MIT), met Nederlandse woordenlijsten erbij. |
+| [update-3d-printing-queue](skills/update-3d-printing-queue/SKILL.md) | Zoekt bij elke opdracht in je printwachtrij het gesliceerde bestand en neemt de geschatte printtijd over. |
 
 Wat per organisatie verschilt (URL's, MCP-tools, beperkingen), staat niet in een skill maar in een
 lokaal bestand `~/.claude/<skill>.local.md`. Elke skill die dat nodig heeft, heeft een
