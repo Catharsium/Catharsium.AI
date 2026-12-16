@@ -10,6 +10,7 @@ Claude Code-skills. Zet een skillmap in `~/.claude/skills/` om hem te gebruiken.
 
 | Skill | Wat het doet |
 |-------|--------------|
+| [food](skills/Lifestyle/food/SKILL.md) | Houdt bij wat je eet en drinkt en rekent de voedingswaarden uit, met waarden van vooral ah.nl. Maakt van een nieuw gerecht een recept-PDF, die `groceries` ook kan lezen. |
 | [groceries](skills/Lifestyle/groceries/SKILL.md) | Zet gerechten uit je eigen recept-PDF's en losse producten in je mandje op ah.nl. Telt ingrediënten over alle gerechten op, kiest de verpakking die het beste past en onthoudt je antwoorden. Bestelt en betaalt niet. |
 | [groceries-analysis](skills/Lifestyle/groceries-analysis/SKILL.md) | Leest je eerdere bestellingen op ah.nl en berekent wat je vaak koopt, in welke maat en hoe snel het opgaat. `groceries` gebruikt die cijfers. |
 
