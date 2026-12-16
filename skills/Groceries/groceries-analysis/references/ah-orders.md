@@ -1,6 +1,6 @@
 # Orders on ah.nl
 
-Tested on 16 December 2026. Run the snippets with `javascript_tool` in the built-in browser, logged in.
+Tested on 16 December 2026. Run the snippets with `javascript_tool` in the built-in browser, logged in. Open at most 6 orders per batch and not several batches in a row: AH blocks a browser that asks for too much ("Access blocked"). If that happens, stop, save what you have and continue another day.
 
 ## List of orders
 
